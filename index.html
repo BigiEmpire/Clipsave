@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipSave: download TikTok videos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b2fd6;--ink:#fff;--field:#fff;--text:#14153a;--button:#ffd84a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:var(--bg);color:var(--ink);font:18px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{width:min(34rem,calc(100vw - 48px))}
+h1{font-size:clamp(2.6rem,11vw,4.5rem);line-height:.95;margin:0 0 24px}
+input,button{width:100%;font:inherit;padding:16px;border:0;border-radius:12px}
+input{background:var(--field);color:var(--text);margin:8px 0 12px}
+button{background:var(--button);color:var(--text);font-weight:800;cursor:pointer}
+:focus-visible{outline:3px solid var(--button);outline-offset:3px}
+.error{background:#fff;color:#a50f2d;padding:12px 16px;border-radius:12px}
+small{display:block;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Save a TikTok video</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/download">
+    <label for="url">Video link</label>
+    <input id="url" name="url" type="url" required placeholder="https://www.tiktok.com/@name/video/..." value="{{ url or '' }}">
+    <button>Download video</button>
+  </form>
+  <small>Only download videos you made or have permission to save. Not affiliated with TikTok.</small>
+</main>
+</body>
+</html>
